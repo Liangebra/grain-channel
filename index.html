@@ -428,7 +428,7 @@ render=function(){
  applyMode();
  const nav=$('nav');nav.setAttribute('aria-label','主导航');
  if(isTool()){nav.innerHTML=navMarkup([['企业工作台 / '+navs[active][0],'go('+active+')',true]]);$('workRail').innerHTML='<div class="rail-title">业务工作区 <span>01</span></div><div class="section-label">业务功能</div>'+navs.map((x,i)=>'<button class="'+(i===active?'active':'')+'" '+(i===active?'aria-current="page"':'')+' onclick="go('+i+')"><span>'+x[2]+'</span>'+x[0]+(!isChannel&&i===1?' ↗':'')+'</button>').join('')+'<div class="section-label">项目入口</div><button onclick="go(-1)"><span>↗</span>产品首页</button><div class="railfoot">贺氏粮油<br>经营服务</div>'}
- else{nav.innerHTML=navMarkup([['产品首页','go(-1)',active===-1],['功能介绍','capabilities()',false],['场景体验','openShowcase()',false],...(!isChannel?[['餐饮采购','go(1)',active===1]]:[])]);}
+ else{nav.innerHTML=navMarkup([['产品首页','go(-1)',active===-1],['场景体验','openShowcase()',false],['功能介绍','capabilities()',false],...(!isChannel?[['餐饮采购','go(1)',active===1]]:[])]);}
  if(isTool())attachWorkSplitter();
  if(active===-1)initHomeMotion();
  if(!isTool()){$('view').style.animation='none';void $('view').offsetWidth;$('view').style.animation='';}
